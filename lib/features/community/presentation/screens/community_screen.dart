@@ -584,6 +584,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
   /// Featured Community Activity Hero Card
   Widget _buildFeaturedCard(BuildContext context, CommunityItem item) {
     final theme = Theme.of(context);
+    final isDone = _hasUserDoneAction(item);
 
     return Card(
       elevation: 1,
@@ -629,14 +630,31 @@ class _CommunityScreenState extends State<CommunityScreen> {
                   ),
                   const Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest,
+                      color: isDone
+                          ? Colors.green.withValues(alpha: 0.15)
+                          : item.categoryColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(AppSizes.radiusSM),
                     ),
-                    child: Text(
-                      context.translate('sample_tag'),
-                      style: theme.textTheme.labelSmall?.copyWith(fontSize: 10),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          isDone ? Icons.check_circle_rounded : Icons.verified_rounded,
+                          size: 11,
+                          color: isDone ? Colors.green[800] : item.categoryColor,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          isDone ? 'Joined' : 'Active',
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: isDone ? Colors.green[900] : item.categoryColor,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -735,14 +753,31 @@ class _CommunityScreenState extends State<CommunityScreen> {
                   ),
                   const Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest,
+                      color: isDone
+                          ? Colors.green.withValues(alpha: 0.15)
+                          : item.categoryColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(AppSizes.radiusSM),
                     ),
-                    child: Text(
-                      context.translate('sample_tag'),
-                      style: theme.textTheme.labelSmall?.copyWith(fontSize: 10),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          isDone ? Icons.check_circle_rounded : Icons.verified_rounded,
+                          size: 11,
+                          color: isDone ? Colors.green[800] : item.categoryColor,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          isDone ? 'Joined' : 'Active',
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: isDone ? Colors.green[900] : item.categoryColor,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

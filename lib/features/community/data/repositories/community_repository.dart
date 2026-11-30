@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/localization/translations.dart';
 import '../models/community_model.dart';
 
@@ -23,29 +24,55 @@ abstract class CommunityRepository {
   List<CommunitySubmission> getSubmissions();
 }
 
-/// Mock Community Repository implementation.
-/// Tracks prototype join/volunteer/register states and user-submitted suggestions in-memory.
+/// Persistent Community Repository implementation.
+/// Tracks real membership and volunteer states persistently in SharedPreferences.
 class MockCommunityRepository implements CommunityRepository {
-  // Singleton pattern so state persists across tab switches and route transitions
+  // Singleton pattern so state persists across tab switches and app restarts
   static final MockCommunityRepository _instance = MockCommunityRepository._internal();
   factory MockCommunityRepository() => _instance;
-  MockCommunityRepository._internal();
+  MockCommunityRepository._internal() {
+    _loadPersistedState();
+  }
+
+  static const String _keyJoined = 'gc_joined_community_items';
+  static const String _keyRegistered = 'gc_registered_community_items';
+  static const String _keyVolunteered = 'gc_volunteered_community_items';
 
   final Set<String> _joinedItemIds = {};
   final Set<String> _registeredItemIds = {};
   final Set<String> _volunteeredItemIds = {};
   final List<CommunitySubmission> _submissions = [];
 
+  Future<void> _loadPersistedState() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final j = prefs.getStringList(_keyJoined);
+      if (j != null) _joinedItemIds.addAll(j);
+      final r = prefs.getStringList(_keyRegistered);
+      if (r != null) _registeredItemIds.addAll(r);
+      final v = prefs.getStringList(_keyVolunteered);
+      if (v != null) _volunteeredItemIds.addAll(v);
+    } catch (_) {}
+  }
+
+  Future<void> _saveState() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_keyJoined, _joinedItemIds.toList());
+      await prefs.setStringList(_keyRegistered, _registeredItemIds.toList());
+      await prefs.setStringList(_keyVolunteered, _volunteeredItemIds.toList());
+    } catch (_) {}
+  }
+
   @override
   Future<List<CommunityItem>> getCommunityItems() async {
-    // Simulate brief mobile network latency (150ms)
-    await Future.delayed(const Duration(milliseconds: 150));
+    await _loadPersistedState();
     return List.unmodifiable(CommunityItem.mockItems);
   }
 
   @override
   Future<CommunityItem?> getFeaturedActivity() async {
-    await Future.delayed(const Duration(milliseconds: 50));
+    await _loadPersistedState();
     try {
       return CommunityItem.mockItems.firstWhere((item) => item.isFeatured);
     } catch (_) {
@@ -106,24 +133,27 @@ class MockCommunityRepository implements CommunityRepository {
 
   @override
   Future<bool> joinGroup(String itemId, String userId) async {
-    await Future.delayed(const Duration(milliseconds: 200));
+    await Future.delayed(const Duration(milliseconds: 100));
     _joinedItemIds.add(itemId);
+    await _saveState();
     debugPrint('[MockCommunityRepository] User $userId joined group $itemId');
     return true;
   }
 
   @override
   Future<bool> registerActivity(String itemId, String userId) async {
-    await Future.delayed(const Duration(milliseconds: 200));
+    await Future.delayed(const Duration(milliseconds: 100));
     _registeredItemIds.add(itemId);
+    await _saveState();
     debugPrint('[MockCommunityRepository] User $userId registered for activity $itemId');
     return true;
   }
 
   @override
   Future<bool> volunteer(String itemId, String userId) async {
-    await Future.delayed(const Duration(milliseconds: 200));
+    await Future.delayed(const Duration(milliseconds: 100));
     _volunteeredItemIds.add(itemId);
+    await _saveState();
     debugPrint('[MockCommunityRepository] User $userId volunteered for $itemId');
     return true;
   }
@@ -139,7 +169,7 @@ class MockCommunityRepository implements CommunityRepository {
 
   @override
   Future<bool> submitActivity(CommunitySubmission submission) async {
-    await Future.delayed(const Duration(milliseconds: 300));
+    await Future.delayed(const Duration(milliseconds: 200));
     _submissions.insert(0, submission);
     debugPrint('[MockCommunityRepository] Saved community submission: ${submission.title} (${submission.category})');
     return true;

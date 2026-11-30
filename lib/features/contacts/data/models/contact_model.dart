@@ -25,7 +25,7 @@ extension ContactVerificationStatusX on ContactVerificationStatus {
       case ContactVerificationStatus.verified:
         return AppColors.primaryLight;
       case ContactVerificationStatus.pending:
-        return AppColors.noticeAmber;
+        return const Color(0xFF1976D2);
       case ContactVerificationStatus.unverified:
         return Colors.grey.shade600;
     }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gram_connect/core/localization/app_localizations.dart';
 import 'package:gram_connect/core/theme/app_sizes.dart';
+import 'package:gram_connect/core/services/pdf_attachment_service.dart';
 import 'package:gram_connect/features/notices/data/models/notice_model.dart';
 import 'package:gram_connect/shared/utils/auth_guard.dart';
 
@@ -179,52 +180,53 @@ class _NoticeDetailsScreenState extends State<NoticeDetailsScreen> {
                     style: BorderStyle.solid,
                   ),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSizes.space12),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(AppSizes.space8),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primaryContainer.withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(AppSizes.radiusSM),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(AppSizes.radiusMD),
+                  onTap: () => PdfAttachmentService().showCircularPreviewDialog(context, widget.notice),
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSizes.space12),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(AppSizes.space8),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primaryContainer.withValues(alpha: 0.3),
+                            borderRadius: BorderRadius.circular(AppSizes.radiusSM),
+                          ),
+                          child: Icon(
+                            Icons.picture_as_pdf_rounded,
+                            color: theme.colorScheme.primary,
+                          ),
                         ),
-                        child: Icon(
-                          Icons.picture_as_pdf_rounded,
-                          color: theme.colorScheme.primary,
-                        ),
-                      ),
-                      const SizedBox(width: AppSizes.space12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Official_Notice_Circular.pdf',
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
+                        const SizedBox(width: AppSizes.space12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Official_Notice_${widget.notice.id}.pdf',
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: AppSizes.space4),
-                            Text(
-                              '342 KB • PDF Circular',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
+                              const SizedBox(height: AppSizes.space4),
+                              Text(
+                                'Tap to preview • 342 KB PDF Circular',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.download_rounded),
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Downloading file attachment... (Simulated)')),
-                          );
-                        },
-                      ),
-                    ],
+                        IconButton(
+                          icon: const Icon(Icons.download_rounded),
+                          tooltip: 'Download & Share PDF',
+                          onPressed: () => PdfAttachmentService().shareOrOpenPdf(widget.notice, context),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

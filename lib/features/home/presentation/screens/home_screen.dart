@@ -58,6 +58,9 @@ class _HomeScreenState extends State<HomeScreen> {
       const ProfileScreen(),
     ];
 
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Scaffold(
       appBar: GramAppBar(
         currentLocale: widget.currentLocale,
@@ -71,44 +74,58 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         title: _getTabTitle(context, _currentIndex),
       ),
-      body: IndexedStack(
-        index: _currentIndex,
-        children: tabs,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1040),
+          child: IndexedStack(
+            index: _currentIndex,
+            children: tabs,
+          ),
+        ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home_rounded),
-            label: context.translate('tab_home'),
+      bottomNavigationBar: Container(
+        color: isDark ? theme.colorScheme.surface : theme.colorScheme.surfaceContainer,
+        child: Center(
+          heightFactor: 1.0,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: NavigationBar(
+              selectedIndex: _currentIndex,
+              onDestinationSelected: (index) {
+                setState(() {
+                  _currentIndex = index;
+                });
+              },
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home_rounded),
+                  label: context.translate('tab_home'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.campaign_outlined),
+                  selectedIcon: const Icon(Icons.campaign_rounded),
+                  label: context.translate('tab_updates'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.widgets_outlined),
+                  selectedIcon: const Icon(Icons.widgets_rounded),
+                  label: context.translate('tab_services'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.people_outline_rounded),
+                  selectedIcon: const Icon(Icons.people_rounded),
+                  label: context.translate('tab_community'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.account_circle_outlined),
+                  selectedIcon: const Icon(Icons.account_circle_rounded),
+                  label: context.translate('tab_profile'),
+                ),
+              ],
+            ),
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.campaign_outlined),
-            selectedIcon: const Icon(Icons.campaign_rounded),
-            label: context.translate('tab_updates'),
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.widgets_outlined),
-            selectedIcon: const Icon(Icons.widgets_rounded),
-            label: context.translate('tab_services'),
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.people_outline_rounded),
-            selectedIcon: const Icon(Icons.people_rounded),
-            label: context.translate('tab_community'),
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.account_circle_outlined),
-            selectedIcon: const Icon(Icons.account_circle_rounded),
-            label: context.translate('tab_profile'),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -336,53 +353,72 @@ class _HomeTabContentState extends State<HomeTabContent> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16),
-              child: Column(
-                children: [
-                  _buildUpdateCard(
-                    context,
-                    titleKey: 'update_1_title',
-                    descKey: 'update_1_desc',
-                    icon: Icons.water_drop_rounded,
-                    color: Colors.blue,
-                    onTap: () {
-                      // Navigate to Notices screen
-                      Navigator.of(context).pushNamed(
-                        AppRouter.featureDetail,
-                        arguments: {'key': 'village_notices'},
-                      );
-                    },
-                  ),
-                  const SizedBox(height: AppSizes.space8),
-                  _buildUpdateCard(
-                    context,
-                    titleKey: 'update_2_title',
-                    descKey: 'update_2_desc',
-                    icon: Icons.document_scanner_rounded,
-                    color: Colors.amber[700]!,
-                    onTap: () {
-                      // Navigate to Notices screen
-                      Navigator.of(context).pushNamed(
-                        AppRouter.featureDetail,
-                        arguments: {'key': 'village_notices'},
-                      );
-                    },
-                  ),
-                  const SizedBox(height: AppSizes.space8),
-                  _buildUpdateCard(
-                    context,
-                    titleKey: 'update_3_title',
-                    descKey: 'update_3_desc',
-                    icon: Icons.school_rounded,
-                    color: Colors.green,
-                    onTap: () {
-                      // Navigate to Notices screen
-                      Navigator.of(context).pushNamed(
-                        AppRouter.featureDetail,
-                        arguments: {'key': 'village_notices'},
-                      );
-                    },
-                  ),
-                ],
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final isWide = constraints.maxWidth > 650;
+                  final updates = [
+                    _buildUpdateCard(
+                      context,
+                      titleKey: 'update_1_title',
+                      descKey: 'update_1_desc',
+                      icon: Icons.water_drop_rounded,
+                      color: Colors.blue,
+                      onTap: () {
+                        Navigator.of(context).pushNamed(
+                          AppRouter.featureDetail,
+                          arguments: {'key': 'village_notices'},
+                        );
+                      },
+                    ),
+                    _buildUpdateCard(
+                      context,
+                      titleKey: 'update_2_title',
+                      descKey: 'update_2_desc',
+                      icon: Icons.document_scanner_rounded,
+                      color: Colors.amber[700]!,
+                      onTap: () {
+                        Navigator.of(context).pushNamed(
+                          AppRouter.featureDetail,
+                          arguments: {'key': 'village_notices'},
+                        );
+                      },
+                    ),
+                    _buildUpdateCard(
+                      context,
+                      titleKey: 'update_3_title',
+                      descKey: 'update_3_desc',
+                      icon: Icons.school_rounded,
+                      color: Colors.green,
+                      onTap: () {
+                        Navigator.of(context).pushNamed(
+                          AppRouter.featureDetail,
+                          arguments: {'key': 'village_notices'},
+                        );
+                      },
+                    ),
+                  ];
+
+                  if (isWide) {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (int i = 0; i < updates.length; i++) ...[
+                          if (i > 0) const SizedBox(width: AppSizes.space12),
+                          Expanded(child: updates[i]),
+                        ],
+                      ],
+                    );
+                  }
+
+                  return Column(
+                    children: [
+                      for (int i = 0; i < updates.length; i++) ...[
+                        if (i > 0) const SizedBox(height: AppSizes.space8),
+                        updates[i],
+                      ],
+                    ],
+                  );
+                },
               ),
             ),
 
@@ -395,38 +431,59 @@ class _HomeTabContentState extends State<HomeTabContent> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16),
-              child: Column(
-                children: [
-                  _buildEventCard(
-                    context,
-                    titleKey: 'event_1_title',
-                    descKey: 'event_1_desc',
-                    icon: Icons.health_and_safety_rounded,
-                    color: Colors.red,
-                    onTap: () {
-                      // Navigate to Events screen
-                      Navigator.of(context).pushNamed(
-                        AppRouter.featureDetail,
-                        arguments: {'key': 'events_festivals'},
-                      );
-                    },
-                  ),
-                  const SizedBox(height: AppSizes.space8),
-                  _buildEventCard(
-                    context,
-                    titleKey: 'event_2_title',
-                    descKey: 'event_2_desc',
-                    icon: Icons.meeting_room_rounded,
-                    color: Colors.deepPurple,
-                    onTap: () {
-                      // Navigate to Events screen
-                      Navigator.of(context).pushNamed(
-                        AppRouter.featureDetail,
-                        arguments: {'key': 'events_festivals'},
-                      );
-                    },
-                  ),
-                ],
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final isWide = constraints.maxWidth > 650;
+                  final events = [
+                    _buildEventCard(
+                      context,
+                      titleKey: 'event_1_title',
+                      descKey: 'event_1_desc',
+                      icon: Icons.health_and_safety_rounded,
+                      color: Colors.red,
+                      onTap: () {
+                        Navigator.of(context).pushNamed(
+                          AppRouter.featureDetail,
+                          arguments: {'key': 'events_festivals'},
+                        );
+                      },
+                    ),
+                    _buildEventCard(
+                      context,
+                      titleKey: 'event_2_title',
+                      descKey: 'event_2_desc',
+                      icon: Icons.meeting_room_rounded,
+                      color: Colors.deepPurple,
+                      onTap: () {
+                        Navigator.of(context).pushNamed(
+                          AppRouter.featureDetail,
+                          arguments: {'key': 'events_festivals'},
+                        );
+                      },
+                    ),
+                  ];
+
+                  if (isWide) {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (int i = 0; i < events.length; i++) ...[
+                          if (i > 0) const SizedBox(width: AppSizes.space12),
+                          Expanded(child: events[i]),
+                        ],
+                      ],
+                    );
+                  }
+
+                  return Column(
+                    children: [
+                      for (int i = 0; i < events.length; i++) ...[
+                        if (i > 0) const SizedBox(height: AppSizes.space8),
+                        events[i],
+                      ],
+                    ],
+                  );
+                },
               ),
             ),
 

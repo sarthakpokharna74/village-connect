@@ -24,6 +24,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _wardController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isLoading = false;
+  bool _obscurePin = true;
 
   @override
   void dispose() {
@@ -60,9 +61,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    final otpController = TextEditingController(
-      text: otpRes.otpCode ?? '',
-    );
+    final otpController = TextEditingController();
     final verified = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
@@ -76,9 +75,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                otpRes.isRealSmsSent
-                    ? 'A real verification code was sent to +91 $phone via ${otpRes.providerName}.'
-                    : 'A verification code has been generated for +91 $phone.',
+                'A 4-digit verification code has been dispatched to +91 $phone via SMS.',
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: AppSizes.space8),
@@ -91,16 +88,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 child: Row(
                   children: [
                     Icon(
-                      otpRes.isRealSmsSent ? Icons.mark_email_read_outlined : Icons.info_outline,
+                      Icons.mark_email_read_outlined,
                       size: 16,
                       color: theme.colorScheme.primary,
                     ),
                     const SizedBox(width: AppSizes.space8),
                     Expanded(
                       child: Text(
-                        otpRes.isRealSmsSent
-                            ? 'Check your phone SMS inbox'
-                            : 'Demo OTP: ${otpRes.otpCode ?? "1234"} (Auto-filled)',
+                        'Check your phone SMS inbox',
                         style: theme.textTheme.labelMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                           color: theme.colorScheme.primary,
@@ -117,10 +112,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 maxLength: 4,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 20, letterSpacing: 8, fontWeight: FontWeight.bold),
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   labelText: 'Enter 4-Digit OTP',
-                  hintText: otpRes.isRealSmsSent ? '••••' : '1234',
-                  border: const OutlineInputBorder(),
+                  hintText: '• • • •',
+                  border: OutlineInputBorder(),
                   counterText: '',
                 ),
               ),
@@ -142,11 +137,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   Navigator.of(dialogContext).pop(true);
                 } else {
                   ScaffoldMessenger.of(dialogContext).showSnackBar(
-                    SnackBar(
+                    const SnackBar(
                       content: Text(
-                        otpRes.isRealSmsSent
-                            ? 'Incorrect OTP. Please check the SMS sent to your phone.'
-                            : 'Invalid code. Use ${otpRes.otpCode ?? "1234"}.',
+                        'Incorrect OTP. Please check the SMS sent to your phone and try again.',
                       ),
                     ),
                   );
@@ -351,12 +344,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   // Password PIN Field
                   TextFormField(
                     controller: _passwordController,
-                    obscureText: true,
+                    obscureText: _obscurePin,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                       labelText: context.translate('password_label'),
                       hintText: context.translate('password_hint'),
                       prefixIcon: const Icon(Icons.pin_rounded),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _obscurePin ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        ),
+                        tooltip: _obscurePin
+                            ? context.translate('show_pin')
+                            : context.translate('hide_pin'),
+                        onPressed: () => setState(() => _obscurePin = !_obscurePin),
+                      ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(AppSizes.radiusMD),
                       ),

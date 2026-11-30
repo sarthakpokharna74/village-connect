@@ -99,9 +99,14 @@ class OtpService {
     return prefs.getString(_keyApiKey);
   }
 
+  /// Checks whether a live SMS gateway API key is configured.
+  Future<bool> hasConfiguredGateway() async {
+    final apiKey = await getApiKey();
+    return apiKey != null && apiKey.trim().isNotEmpty;
+  }
+
   /// Generates and sends an OTP code to [phoneNumber].
-  /// If a real SMS gateway is configured, sends via SMS API.
-  /// If not configured, generates a code with a demo notification.
+  /// Calls the configured SMS Gateway API (Fast2SMS / 2Factor) in the background.
   Future<OtpResult> sendOtp(String phoneNumber) async {
     final cleanPhone = phoneNumber.replaceAll(RegExp(r'\D'), '');
     if (cleanPhone.length < 10) {
@@ -129,18 +134,14 @@ class OtpService {
       return _sendVia2Factor(targetPhone, randomCode, apiKey);
     }
 
-    // Default: Demo / Local mode
-    // We register both the generated code and '1234' for developer test ease
-    _activeOtps[targetPhone] = _ActiveOtp(
-      code: randomCode,
-      expiresAt: DateTime.now().add(const Duration(minutes: 10)),
-    );
+    // If custom API key was provided
+    if (apiKey != null && apiKey.isNotEmpty) {
+      return _sendViaFast2SMS(targetPhone, randomCode, apiKey);
+    }
 
-    return OtpResult.success(
-      isRealSmsSent: false,
-      otpCode: randomCode,
-      message: 'Demo Code: $randomCode (or default 1234). Configure Fast2SMS in Settings for real SMS delivery.',
-      providerName: 'Demo / Offline',
+    // If no real SMS gateway is configured
+    return const OtpResult.failure(
+      'SMS Gateway API key required. Please configure your Fast2SMS or 2Factor API key to send real cellular SMS.',
     );
   }
 
@@ -207,12 +208,43 @@ class OtpService {
           );
           return OtpResult.success(
             isRealSmsSent: true,
-            otpCode: null, // Never expose in UI when real SMS is sent
+            otpCode: null,
             message: 'Real SMS OTP sent to +91 $targetPhone via Fast2SMS.',
             providerName: 'Fast2SMS',
           );
         } else {
-          final errMsg = data['message'] ?? 'SMS dispatch rejected by gateway.';
+          // If route 'otp' is rejected (e.g. DLT requirement), try route 'q' (Quick SMS)
+          final qResponse = await http.post(
+            url,
+            headers: {
+              'authorization': apiKey,
+              'Content-Type': 'application/json',
+            },
+            body: jsonEncode({
+              'route': 'q',
+              'message': 'Your GramConnect verification code is $code. Valid for 10 minutes.',
+              'language': 'english',
+              'flash': 0,
+              'numbers': targetPhone,
+            }),
+          );
+          if (qResponse.statusCode == 200) {
+            final qData = jsonDecode(qResponse.body);
+            if (qData['return'] == true) {
+              _activeOtps[targetPhone] = _ActiveOtp(
+                code: code,
+                expiresAt: DateTime.now().add(const Duration(minutes: 10)),
+              );
+              return OtpResult.success(
+                isRealSmsSent: true,
+                otpCode: null,
+                message: 'Real SMS OTP sent to +91 $targetPhone via Fast2SMS.',
+                providerName: 'Fast2SMS',
+              );
+            }
+          }
+          final dynamic rawMsg = data['message'];
+          final errMsg = rawMsg is List ? rawMsg.join(', ') : (rawMsg?.toString() ?? 'SMS dispatch rejected by gateway.');
           return OtpResult.failure('Fast2SMS Error: $errMsg');
         }
       } else {

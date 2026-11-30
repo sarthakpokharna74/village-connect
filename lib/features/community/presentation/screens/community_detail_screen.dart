@@ -121,41 +121,7 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // --- 1. Prototype Disclaimer Banner ---
-              Container(
-                padding: const EdgeInsets.all(AppSizes.space12),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-                  border: Border.all(
-                    color: theme.colorScheme.outline.withValues(alpha: 0.2),
-                  ),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.info_outline_rounded,
-                      size: AppSizes.iconSM,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: AppSizes.space8),
-                    Expanded(
-                      child: Text(
-                        context.translate('sample_listing_banner'),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                          height: 1.3,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: AppSizes.space16),
-
-              // --- 2. Header Hero Card ---
+              // --- 1. Header Hero Card ---
               Card(
                 elevation: 0.5,
                 shape: RoundedRectangleBorder(
@@ -207,17 +173,31 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
                                     ),
                                     const SizedBox(width: AppSizes.space8),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                       decoration: BoxDecoration(
-                                        color: theme.colorScheme.surfaceContainerHighest,
+                                        color: _isActionPerformed
+                                            ? Colors.green.withValues(alpha: 0.15)
+                                            : Colors.green.withValues(alpha: 0.1),
                                         borderRadius: BorderRadius.circular(AppSizes.radiusSM),
                                       ),
-                                      child: Text(
-                                        context.translate('sample_tag'),
-                                        style: theme.textTheme.labelSmall?.copyWith(
-                                          color: theme.colorScheme.onSurfaceVariant,
-                                          fontSize: 10,
-                                        ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            _isActionPerformed ? Icons.check_circle_rounded : Icons.verified_rounded,
+                                            size: 12,
+                                            color: Colors.green[800],
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            _isActionPerformed ? 'Joined' : 'Active',
+                                            style: TextStyle(
+                                              color: Colors.green[900],
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 10,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],

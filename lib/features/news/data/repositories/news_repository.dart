@@ -314,6 +314,96 @@ class MockNewsRepository implements NewsRepository {
         tags: const ['Heritage', 'History', 'Temples', 'Culture'],
         relatedPlaceIds: const ['durgadevi_temple'],
       ),
+
+      // Article 7: Market Yard Onion Prices (Economy & Mandi)
+      NewsArticle(
+        id: 'news_parner_mandi_onion_bhav',
+        headline: t('en', 'news7_headline', 'Parner APMC Mandi Records Strong Inflow of Kharif Onions with Stable Prices'),
+        localizedHeadlines: {
+          'en': t('en', 'news7_headline', 'Parner APMC Mandi Records Strong Inflow of Kharif Onions with Stable Prices'),
+          'mr': t('mr', 'news7_headline', 'पारनेर कृषी उत्पन्न बाजार समितीत खरीप कांद्याची विक्रमी आवक; भाव स्थिर'),
+          'hi': t('hi', 'news7_headline', 'पारनेर कृषि उपज मंडी में खरीफ प्याज की भारी आवक; भाव स्थिर दर्ज'),
+        },
+        summary: t('en', 'news7_summary', 'Daily arrival crosses 14,000 bags at Parner sub-market; top quality red onion fetches up to ₹2,750 per quintal.'),
+        localizedSummaries: {
+          'en': t('en', 'news7_summary', 'Daily arrival crosses 14,000 bags at Parner sub-market; top quality red onion fetches up to ₹2,750 per quintal.'),
+          'mr': t('mr', 'news7_summary', 'पारनेर उपबाजारात कांद्याची दैनंदिन आवक १४,००० गोण्यांवर; चांगल्या प्रतीच्या लाल कांद्याला ₹२,७५० पर्यंत कमाल दर.'),
+          'hi': t('hi', 'news7_summary', 'पारनेर उप-मंडी में दैनिक प्याज आवक १४,००० बोरियों के पार; उत्तम गुणवत्ता वाले लाल प्याज को ₹२,७५० तक भाव मिला।'),
+        },
+        body: t('en', 'news7_body', 'Auctions at the Parner Agricultural Produce Market Committee (APMC) saw enthusiastic bidding as fresh arrivals from Dhawalpuri, Takli Dhokeshwar, and adjoining pockets reached the market yard.\n\nMarket Secretary confirmed that modal rates hovered between ₹2,150 and ₹2,550 per quintal, while prime graded lots touched ₹2,750. Traders noted good demand from southern consumer hubs.\n\nFarmers have been advised to ensure proper curing and drying before loading bags to prevent moisture damage during transit.'),
+        localizedBodies: {
+          'en': t('en', 'news7_body', 'Auctions at the Parner Agricultural Produce Market Committee (APMC) saw enthusiastic bidding as fresh arrivals from Dhawalpuri, Takli Dhokeshwar, and adjoining pockets reached the market yard.\n\nMarket Secretary confirmed that modal rates hovered between ₹2,150 and ₹2,550 per quintal, while prime graded lots touched ₹2,750. Traders noted good demand from southern consumer hubs.\n\nFarmers have been advised to ensure proper curing and drying before loading bags to prevent moisture damage during transit.'),
+          'mr': t('mr', 'news7_body', 'पारनेर कृषी उत्पन्न बाजार समितीत ढवळपुरी, टाकळी ढोकेश्वर व परिसरातील शेतकऱ्यांच्या खरीप लाल कांद्याची मोठी आवक झाली असून लिलावात समाधानकारक भाव मिळाले.\n\nबाजार समितीच्या नोंदीनुसार सरासरी भाव ₹२,१५० ते ₹२,५५० प्रति क्विंटल राहिला, तर उत्कृष्ट प्रतवारीच्या कांद्याला ₹२,७५० पर्यंत भाव मिळाला. परराज्यातील व्यापाऱ्यांकडून कांद्याला चांगली मागणी आहे.\n\nवाहतुकीदरम्यान कांदा खराब होऊ नये म्हणून शेतकऱ्यांनी व्यवस्थित सुकवून व प्रतवारी करूनच शेतमाल विक्रीस आणावा, असे आवाहन बाजार समिती प्रशासनाने केले आहे.'),
+          'hi': t('hi', 'news7_body', 'पारनेर कृषि उपज मंडी में ढवळपुरी व आसपास के ग्रामीण क्षेत्रों से खरीफ प्याज की जोरदार आवक दर्ज की गई।\n\nमंडी प्रशासन के अनुसार औसत भाव ₹२,१५० से ₹२,५५० प्रति क्विंटल रहा, जबकि उच्च श्रेणी के लाल प्याज ने ₹२,७५० प्रति क्विंटल का उच्चतम स्तर छुआ। दक्षिण भारत के बाजारों से अच्छी माँग बनी हुई है।\n\nकिसानों को सलाह दी गई है कि परिवहन के दौरान नुकसान से बचने के लिए प्याज को अच्छी तरह सुखाकर व ग्रेडिंग करके ही मंडी लाएं।'),
+        },
+        category: 'agriculture_farming',
+        authorName: t('en', 'news7_author', 'Ganesh Date (Mandi Representative)'),
+        localizedAuthors: {
+          'en': t('en', 'news7_author', 'Ganesh Date (Mandi Representative)'),
+          'mr': t('mr', 'news7_author', 'गणेश दाते (बाजार बातमीदार)'),
+          'hi': t('hi', 'news7_author', 'गणेश दाते (मंडी प्रतिनिधि)'),
+        },
+        publisherName: t('en', 'news7_publisher', 'Parner Krishi Samachar'),
+        localizedPublishers: {
+          'en': t('en', 'news7_publisher', 'Parner Krishi Samachar'),
+          'mr': t('mr', 'news7_publisher', 'पारनेर कृषी समाचार'),
+          'hi': t('hi', 'news7_publisher', 'पारनेर कृषि समाचार'),
+        },
+        sourceUrl: 'https://msamb.com',
+        publishedAt: now.subtract(const Duration(hours: 18)),
+        updatedAt: null,
+        occurrenceDate: now.subtract(const Duration(days: 1)),
+        publicationStatus: NewsPublicationStatus.published,
+        verificationStatus: NewsVerificationStatus.verified,
+        isFeatured: false,
+        tags: const ['MandiRates', 'OnionPrice', 'ParnerAPMC', 'Agriculture'],
+        relatedPlaceIds: const ['village_market_kendra'],
+      ),
+
+      // Article 8: Clean Village Swachhata Ranking
+      NewsArticle(
+        id: 'news_dhawalpuri_swachh_ranking',
+        headline: t('en', 'news8_headline', 'Dhawalpuri Ranked in Top 5 Clean Villages in District Swachhata Inspection'),
+        localizedHeadlines: {
+          'en': t('en', 'news8_headline', 'Dhawalpuri Ranked in Top 5 Clean Villages in District Swachhata Inspection'),
+          'mr': t('mr', 'news8_headline', 'जिल्हास्तरीय स्वच्छ ग्राम तपासणीत ढवळपुरी गावाची पहिल्या ५ मध्ये निवड'),
+          'hi': t('hi', 'news8_headline', 'जिला स्तरीय स्वच्छ ग्राम निरीक्षण में ढवळपुरी शीर्ष ५ गाँवों में चयनित'),
+        },
+        summary: t('en', 'news8_summary', 'State evaluation committee applauds 100% door-to-door waste collection and underground drainage in central lanes.'),
+        localizedSummaries: {
+          'en': t('en', 'news8_summary', 'State evaluation committee applauds 100% door-to-door waste collection and underground drainage in central lanes.'),
+          'mr': t('mr', 'news8_summary', 'शंभर टक्के घरोघरी घंटागाडीद्वारे कचरा संकलन व मुख्य रस्त्यांवरील भूमिगत गटार व्यवस्थेचे तपासणी समितीकडून कौतुक.'),
+          'hi': t('hi', 'news8_summary', 'शत-प्रतिशत घर-घर कचरा संग्रहण और मुख्य गलियों में भूमिगत जल निकासी व्यवस्था की मूल्यांकन समिति ने सराहना की।'),
+        },
+        body: t('en', 'news8_body', 'A multi-departmental evaluation team from Zilla Parishad Ahilyanagar completed an unannounced assessment of Dhawalpuri village under the Sant Gadge Baba Gram Swachhata Abhiyan.\n\nThe visiting inspectors verified solid waste segregation, plastic-free market zones, solar lighting across all main crossroads, and community soak pits near public hand-pumps. Dhawalpuri scored 94 out of 100 on rural hygiene parameters.\n\nGram Panchayat officials credited the dedicated teamwork of village sanitation workers, youth groups, and women\'s Self-Help Groups who conduct monthly Shramdaan drives.'),
+        localizedBodies: {
+          'en': t('en', 'news8_body', 'A multi-departmental evaluation team from Zilla Parishad Ahilyanagar completed an unannounced assessment of Dhawalpuri village under the Sant Gadge Baba Gram Swachhata Abhiyan.\n\nThe visiting inspectors verified solid waste segregation, plastic-free market zones, solar lighting across all main crossroads, and community soak pits near public hand-pumps. Dhawalpuri scored 94 out of 100 on rural hygiene parameters.\n\nGram Panchayat officials credited the dedicated teamwork of village sanitation workers, youth groups, and women\'s Self-Help Groups who conduct monthly Shramdaan drives.'),
+          'mr': t('mr', 'news8_body', 'संत गाडगे बाबा ग्रामस्वच्छता अभियानांतर्गत अहिल्यानगर जिल्हा परिषदेच्या वरिष्ठ तपासणी समितीने ढवळपुरी गावाला भेट देऊन स्वच्छता उपक्रमांचे प्रत्यक्ष मूल्यांकन केले.\n\nगावातील ओला व सुका कचरा वर्गीकरण, प्लास्टिकमुक्त बाजारपेठ, प्रमुख चौकातील सौर पथदिवे आणि सार्वजनिक विहिरींलगतची स्वच्छता पाहून समितीने समाधान व्यक्त केले. ढवळपुरीला १०० पैकी ९४ गुण मिळाले आहेत.\n\nया यशाचे श्रेय सरपंच, ग्रामसेवक, स्वच्छता कर्मचारी आणि दरमहा श्रमदान करणाऱ्या ग्रामस्थांना दिले जात आहे.'),
+          'hi': t('hi', 'news8_body', 'संत गाडगे बाबा ग्राम स्वच्छता अभियान के तहत जिला परिषद अहिल्यानगर की मूल्यांकन टीम ने ढवळपुरी गाँव का औचक निरीक्षण किया।\n\nटीम ने ठोस कचरा पृथक्करण, प्लास्टिक मुक्त बाजार, सौर स्ट्रीट लाइट्स और सार्वजनिक जल स्रोतों के पास स्वच्छता का जायजा लिया। ढवळपुरी ने १०० में से ९४ अंक प्राप्त कर शीर्ष ५ में स्थान बनाया।\n\nग्राम पंचायत ने इस उपलब्धि का श्रेय सफाई मित्रों, युवा मंडलों और मासिक श्रमदान करने वाले ग्रामीणों को दिया।'),
+        },
+        category: 'gram_panchayat_updates',
+        authorName: t('en', 'news8_author', 'Gram Panchayat Media Cell'),
+        localizedAuthors: {
+          'en': t('en', 'news8_author', 'Gram Panchayat Media Cell'),
+          'mr': t('mr', 'news8_author', 'ग्रामपंचायत प्रसिद्धी कक्ष'),
+          'hi': t('hi', 'news8_author', 'ग्राम पंचायत मीडिया सेल'),
+        },
+        publisherName: t('en', 'news8_publisher', 'Dhawalpuri Panchayat Records'),
+        localizedPublishers: {
+          'en': t('en', 'news8_publisher', 'Dhawalpuri Panchayat Records'),
+          'mr': t('mr', 'news8_publisher', 'ढवळपुरी पंचायत दफ्तर'),
+          'hi': t('hi', 'news8_publisher', 'ढवळपुरी पंचायत रिकॉर्ड'),
+        },
+        sourceUrl: 'https://swachhbharatmission.gov.in',
+        publishedAt: now.subtract(const Duration(days: 2, hours: 3)),
+        updatedAt: null,
+        occurrenceDate: now.subtract(const Duration(days: 2)),
+        publicationStatus: NewsPublicationStatus.published,
+        verificationStatus: NewsVerificationStatus.verified,
+        isFeatured: false,
+        tags: const ['CleanVillage', 'Swachhata', 'GramPanchayat', 'Award'],
+        relatedPlaceIds: const ['gram_panchayat_office'],
+      ),
     ];
   }
 

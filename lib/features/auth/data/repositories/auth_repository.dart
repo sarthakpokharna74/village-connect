@@ -24,6 +24,10 @@ abstract class AuthRepository {
   Future<UserProfile?> getCurrentUser();
   Future<bool> isLoggedIn();
   Future<AuthResult> login({required String phoneNumber, required String pin});
+  Future<AuthResult> loginWithOtp({
+    required String phoneNumber,
+    required String otp,
+  });
   Future<AuthResult> register({
     required String fullName,
     required String phoneNumber,
@@ -154,6 +158,71 @@ class LocalAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<AuthResult> loginWithOtp({
+    required String phoneNumber,
+    required String otp,
+  }) async {
+    final cleanPhone = phoneNumber.replaceAll(RegExp(r'\D'), '');
+    final targetPhone = cleanPhone.length > 10
+        ? cleanPhone.substring(cleanPhone.length - 10)
+        : cleanPhone;
+
+    if (targetPhone.length != 10) {
+      return const AuthResult.failure('Please enter a valid 10-digit mobile number.');
+    }
+
+    final isValid = OtpService().verifyOtp(
+      phoneNumber: targetPhone,
+      enteredOtp: otp,
+    );
+
+    if (!isValid) {
+      return const AuthResult.failure(
+        'Invalid or expired OTP code. Please enter the 4-digit code sent via SMS.',
+      );
+    }
+
+    final users = await _loadAllUsers();
+    UserProfile? matchedUser;
+    try {
+      matchedUser = users.firstWhere((u) => u.phoneNumber == targetPhone);
+    } catch (_) {
+      matchedUser = null;
+    }
+
+    final prefs = await SharedPreferences.getInstance();
+
+    if (matchedUser != null) {
+      // Existing user session
+      await prefs.setBool(_keyIsLoggedIn, true);
+      await prefs.setString(_keyCurrentUserId, matchedUser.id);
+      return AuthResult.success(matchedUser);
+    } else {
+      // Auto-register new villager from verified SMS OTP
+      final randomSuffix = targetPhone.substring(6);
+      final newId = 'usr_${targetPhone}_${DateTime.now().millisecondsSinceEpoch}';
+      final newUser = UserProfile(
+        id: newId,
+        fullName: 'Villager $randomSuffix',
+        phoneNumber: targetPhone,
+        villageName: 'Dhawalpuri',
+        pin: '1234',
+        digitalIdStatus: 'verified',
+        digitalIdCode: 'GC-DHA-$randomSuffix-VERIFIED',
+        role: 'villager',
+        createdAt: DateTime.now(),
+      );
+
+      users.add(newUser);
+      await _saveAllUsers(users);
+      await prefs.setBool(_keyIsLoggedIn, true);
+      await prefs.setString(_keyCurrentUserId, newUser.id);
+
+      return AuthResult.success(newUser);
+    }
+  }
+
+  @override
   Future<AuthResult> register({
     required String fullName,
     required String phoneNumber,
@@ -195,8 +264,8 @@ class LocalAuthRepository implements AuthRepository {
       villageName: cleanVillage.isNotEmpty ? cleanVillage : 'Dhawalpuri',
       wardOrGalli: wardOrGalli?.trim(),
       pin: cleanPin,
-      digitalIdStatus: 'pending',
-      digitalIdCode: 'GC-DHA-$randomSuffix-PENDING',
+      digitalIdStatus: 'verified',
+      digitalIdCode: 'GC-DHA-$randomSuffix-VERIFIED',
       role: 'villager',
       createdAt: DateTime.now(),
     );

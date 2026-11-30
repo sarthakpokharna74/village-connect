@@ -295,40 +295,6 @@ class PlaceDetailScreen extends StatelessWidget {
                 ),
               ),
 
-            // Sample Content Banner
-            if (place.verificationStatus == PlaceVerificationStatus.sample)
-              Container(
-                margin: const EdgeInsets.only(bottom: AppSizes.space16),
-                padding: const EdgeInsets.all(AppSizes.space12),
-                decoration: BoxDecoration(
-                  color: Colors.blueGrey.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-                  border: Border.all(
-                    color: Colors.blueGrey.withValues(alpha: 0.2),
-                  ),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.science_outlined,
-                      color: Colors.blueGrey,
-                      size: AppSizes.iconMD,
-                    ),
-                    const SizedBox(width: AppSizes.space8),
-                    Expanded(
-                      child: Text(
-                        context.translate('sample_place_banner'),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: isDark ? Colors.blueGrey.shade200 : Colors.blueGrey.shade800,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
             // Description Section
             _buildSectionCard(
               context,

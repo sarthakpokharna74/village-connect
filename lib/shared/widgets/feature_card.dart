@@ -50,7 +50,7 @@ class _FeatureCardState extends State<FeatureCard> {
             padding: const EdgeInsets.all(AppSizes.space12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 // Icon wrapper with premium tinted circle container
                 Container(
@@ -71,35 +71,29 @@ class _FeatureCardState extends State<FeatureCard> {
                   ),
                 ),
                 
-                const SizedBox(height: AppSizes.space8),
+                const SizedBox(height: AppSizes.space12),
 
                 // Text detail section
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      widget.title,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16.0,
-                        color: theme.colorScheme.onSurface,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: AppSizes.space4),
-                    Text(
-                      widget.description,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontSize: 12.0,
-                        height: 1.3,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
+                Text(
+                  widget.title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15.0,
+                    color: theme.colorScheme.onSurface,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: AppSizes.space4),
+                Text(
+                  widget.description,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontSize: 12.0,
+                    height: 1.3,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),

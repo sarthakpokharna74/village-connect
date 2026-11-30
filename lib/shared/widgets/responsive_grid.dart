@@ -24,16 +24,20 @@ class ResponsiveFeatureGrid extends StatelessWidget {
         final width = constraints.maxWidth;
         
         // Calculate appropriate columns dynamically
-        // Target card width is roughly 160-180dp
+        // Target card width is roughly 190-240dp
         int crossAxisCount = 2;
+        double childAspectRatio = 1.15;
+
         if (width > 900) {
-          crossAxisCount = 5;
+          crossAxisCount = 4;
+          childAspectRatio = 1.42;
         } else if (width > 600) {
           crossAxisCount = 3;
+          childAspectRatio = 1.35;
+        } else if (width < 360) {
+          crossAxisCount = 2;
+          childAspectRatio = 0.95;
         }
-
-        // Keep standard height proportions for grids (taller cards prevent overflows)
-        final childAspectRatio = crossAxisCount == 2 ? 0.9 : 1.0;
 
         return GridView.builder(
           physics: physics,

@@ -5,6 +5,7 @@ import 'package:gram_connect/core/state/global_state.dart';
 import 'package:gram_connect/features/auth/data/models/user_model.dart';
 import 'package:gram_connect/features/auth/data/repositories/auth_repository.dart';
 import 'package:gram_connect/core/navigation/app_router.dart';
+import 'package:gram_connect/core/services/otp_gateway_dialog.dart';
 
 /// Villager Profile and Digital Identity Status Screen for GramConnect V1.
 /// Displays logged-in villager credentials, verification tags, and manages logout actions.
@@ -29,6 +30,13 @@ class ProfileScreen extends StatelessWidget {
                 onPressed: () => Navigator.of(context).pop(),
               )
             : null,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: context.translate('sms_gateway_config'),
+            onPressed: () => OtpGatewaySettingsDialog.show(context),
+          ),
+        ],
       ),
       body: SafeArea(
         child: !state.isLoggedIn
@@ -217,26 +225,41 @@ class ProfileScreen extends StatelessWidget {
                                   decoration: BoxDecoration(
                                     color: user.digitalIdStatus == 'verified'
                                         ? Colors.green.withValues(alpha: 0.15)
-                                        : Colors.amber.withValues(alpha: 0.15),
+                                        : theme.colorScheme.primaryContainer.withValues(alpha: 0.3),
                                     borderRadius: BorderRadius.circular(AppSizes.radiusSM),
                                     border: Border.all(
                                       color: user.digitalIdStatus == 'verified'
                                           ? Colors.green[800]!
-                                          : Colors.amber[800]!,
+                                          : theme.colorScheme.primary.withValues(alpha: 0.4),
                                       width: 0.8,
                                     ),
                                   ),
-                                  child: Text(
-                                    user.digitalIdStatus == 'verified'
-                                        ? context.translate('ev_verified')
-                                        : context.translate('status_pending'),
-                                    style: TextStyle(
-                                      color: user.digitalIdStatus == 'verified'
-                                          ? Colors.green[900]!
-                                          : Colors.amber[900]!,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 11.0,
-                                    ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        user.digitalIdStatus == 'verified'
+                                            ? Icons.verified_user_rounded
+                                            : Icons.hourglass_top_rounded,
+                                        size: 14,
+                                        color: user.digitalIdStatus == 'verified'
+                                            ? Colors.green[800]
+                                            : theme.colorScheme.primary,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        user.digitalIdStatus == 'verified'
+                                            ? context.translate('ev_verified')
+                                            : context.translate('status_pending'),
+                                        style: TextStyle(
+                                          color: user.digitalIdStatus == 'verified'
+                                              ? Colors.green[900]!
+                                              : theme.colorScheme.primary,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 11.0,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
@@ -288,9 +311,69 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: AppSizes.space32),
+                    const SizedBox(height: AppSizes.space20),
 
-                    // --- 4. Log out Action Button ---
+                    // --- 4. SMS & Notification Gateway Settings ---
+                    Card(
+                      elevation: 0.5,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppSizes.radiusLG),
+                        side: BorderSide(
+                          color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                        ),
+                      ),
+                      child: InkWell(
+                        onTap: () => OtpGatewaySettingsDialog.show(context),
+                        borderRadius: BorderRadius.circular(AppSizes.radiusLG),
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSizes.space16),
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(AppSizes.space12),
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.sms_outlined,
+                                  color: theme.colorScheme.primary,
+                                  size: 24,
+                                ),
+                              ),
+                              const SizedBox(width: AppSizes.space16),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      context.translate('sms_gateway_config'),
+                                      style: theme.textTheme.titleSmall?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      context.translate('sms_gateway_subtitle'),
+                                      style: theme.textTheme.bodySmall?.copyWith(
+                                        color: theme.colorScheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(
+                                Icons.chevron_right,
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSizes.space24),
+
+                    // --- 5. Log out Action Button ---
                     ElevatedButton.icon(
                       onPressed: () => _confirmLogout(context, state),
                       icon: const Icon(Icons.logout_rounded),

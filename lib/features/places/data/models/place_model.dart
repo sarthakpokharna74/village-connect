@@ -33,9 +33,9 @@ extension PlaceVerificationStatusX on PlaceVerificationStatus {
       case PlaceVerificationStatus.referenceLandmark:
         return AppColors.secondaryLight;
       case PlaceVerificationStatus.sample:
-        return Colors.blueGrey;
+        return AppColors.primaryLight;
       case PlaceVerificationStatus.pending:
-        return AppColors.noticeAmber;
+        return const Color(0xFF1976D2);
       case PlaceVerificationStatus.unverified:
         return Colors.grey.shade600;
     }

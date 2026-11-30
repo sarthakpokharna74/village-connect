@@ -323,17 +323,17 @@ class EmergencyContactDetailScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(AppSizes.space16),
                   decoration: BoxDecoration(
-                    color: AppColors.noticeAmber.withValues(alpha: 0.1),
+                    color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(AppSizes.radiusLG),
                     border: Border.all(
-                      color: AppColors.noticeAmber.withValues(alpha: 0.4),
+                      color: theme.colorScheme.outline.withValues(alpha: 0.2),
                     ),
                   ),
                   child: Row(
                     children: [
                       Icon(
                         Icons.phone_disabled_rounded,
-                        color: AppColors.noticeAmber,
+                        color: theme.colorScheme.primary,
                         size: 28,
                       ),
                       const SizedBox(width: AppSizes.space12),
@@ -464,10 +464,10 @@ class EmergencyContactDetailScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(AppSizes.space16),
                   decoration: BoxDecoration(
-                    color: Colors.amber.withValues(alpha: 0.1),
+                    color: theme.colorScheme.primaryContainer.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(AppSizes.radiusLG),
                     border: Border.all(
-                      color: Colors.amber.withValues(alpha: 0.4),
+                      color: theme.colorScheme.primary.withValues(alpha: 0.2),
                     ),
                   ),
                   child: Column(
@@ -475,9 +475,9 @@ class EmergencyContactDetailScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.lightbulb_outline_rounded,
-                            color: Colors.amber,
+                            color: theme.colorScheme.primary,
                             size: 20,
                           ),
                           const SizedBox(width: 8),

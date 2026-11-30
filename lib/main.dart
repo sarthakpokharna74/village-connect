@@ -135,6 +135,20 @@ class _MainAppState extends State<MainApp> {
         initialRoute: AppRouter.splash,
         onGenerateRoute: AppRouter.onGenerateRoute,
         debugShowCheckedModeBanner: false,
+
+        // --- Desktop / Wide Screen Responsive Centering ---
+        builder: (context, child) {
+          final isDark = Theme.of(context).brightness == Brightness.dark;
+          return Container(
+            color: isDark ? const Color(0xFF141716) : const Color(0xFFF0F4F2),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1040),
+                child: child ?? const SizedBox.shrink(),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

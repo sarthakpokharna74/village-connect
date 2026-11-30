@@ -100,80 +100,100 @@ class MockData {
     switch (featureKey) {
       case 'our_village':
         return [
-          {'title': 'Demographics', 'value': 'Population: ~7,873 (Census 2011) | Households: ~1,535'},
-          {'title': 'Village Sarpanch', 'value': 'Mrs. Sunita Patil (Term: 2025-2030)'},
-          {'title': 'History & Landmarks', 'value': 'Historically rich village near Kalu Dam. Renowned for Durgadevi Temple and local farming.'},
-          {'title': 'Main Activity', 'value': 'Cooperative Agriculture (Onion, Millet, Sugarcane)'},
+          {'title': 'Administrative Details', 'value': 'Gram Panchayat Dhawalpuri, Taluka Parner, Dist. Ahilyanagar (Ahmednagar), Maharashtra - 414304'},
+          {'title': 'Demographics & Area', 'value': 'Population: 7,873 (Census) | Households: 1,535 | Total Geographical Area: 2,840 Hectares'},
+          {'title': 'Village Sarpanch & Administration', 'value': 'Mrs. Sunita Patil (Sarpanch) | Shri Balasaheb Thube (Up-Sarpanch) | Shri Sandeep Darekar (Gram Sevak)'},
+          {'title': 'Historic Landmarks', 'value': 'Shri Durgadevi Mandir (Medieval Stone Temple), Kalu Dam Reservoir Catchment Area, Maruti Chowk'},
+          {'title': 'Primary Agriculture', 'value': 'Garwa/Pol Onion, Hybrid Bajra, Soybean, Wheat, Jowar, and Fodder Crops'},
+          {'title': 'Village Economy & Cooperatives', 'value': 'Dhawalpuri Sahakari Dudh Utpadak Sanstha (Daily collection: 3,200 Litres), Sunday Weekly Market (Bazar)'},
+          {'title': 'Key Infrastructure', 'value': 'Piped drinking water via Jal Jeevan Mission, 3 Solar Lift Pumps, ZP High School, Sub-Centre PHC'},
         ];
 
       case 'village_notices':
         return [
-          {'title': 'Gram Sabha Meeting Scheduled', 'value': 'Date: Sep 5, 2026. Time: 10:00 AM. Location: Gram Panchayat Hall.'},
-          {'title': 'Free Vaccination Drive', 'value': 'Polio & MMR immunizations at Primary Health Center on Monday from 9 AM to 4 PM.'},
-          {'title': 'Electricity Maintenance Outage', 'value': 'Power shut down for grid repair on Aug 30 from 10 AM to 2 PM.'},
+          {'title': 'Bi-Annual Gram Sabha General Assembly', 'value': 'Date: Dec 5, 2026 at 10:30 AM at Gram Panchayat Bhavan. Agenda: Village development plan, water budget & PMAY verification.'},
+          {'title': 'Canal Water Rotation (पाण्याचे आवर्तन)', 'value': 'Scheduled discharge from Kalu catchment canal confirmed from Dec 1 to Dec 8 for Rabi crop irrigation. Farmers requested to clean field channels.'},
+          {'title': 'PM Fasal Bima Yojana (Rabi PMFBY) Deadline', 'value': 'Last date for Rabi crop insurance registration is Dec 15. Submit 7/12 extract, sowing declaration, and Aadhaar at Village CSC.'},
+          {'title': 'Free Cattle Foot-and-Mouth (FMD) Vaccination Camp', 'value': 'Animal Husbandry Dept camp on Friday, 9:00 AM to 3:00 PM at Veterinary Dispensary near Bus Stand.'},
+          {'title': 'Agricultural Power Feeder Maintenance', 'value': 'MSEDCL planned maintenance on Thursday (10:00 AM - 2:00 PM) for transformer upkeep on East rural feeder line.'},
         ];
 
       case 'community':
         return [
-          {'title': 'Ramesh Kumar', 'value': 'Looking to purchase 50kg organic fertilizer. Any recommendations?'},
-          {'title': 'Sita Sharma', 'value': 'Lost key chain near the milk dairy. Please contact if found.'},
-          {'title': 'Youth Club', 'value': 'Volunteers needed for village cleaning drive this Saturday at 7 AM.'},
+          {'title': 'Dhawalpuri Shetkari Samiti (शेतकरी मंच)', 'value': 'High-yielding Rabi onion nursery seedlings (Phule Samarth variety) available at cooperative nursery near Kalu road.'},
+          {'title': 'Mahalaxmi Mahila Bachat Gat', 'value': 'Handmade spices, roasted papad, and tailoring work showcase scheduled for Sunday at Samaj Mandir Sabhagruh.'},
+          {'title': 'Veer Hanuman Yuva Krida Mandal', 'value': 'Daily morning Kabaddi drills and physical fitness training at ZP School ground starting 6:00 AM. Open to all youth.'},
+          {'title': 'Cooperative Dairy Advisory', 'value': 'Evening milk collection timing revised to 6:00 PM - 8:30 PM due to winter schedule. Direct bank DBT credits verified.'},
+          {'title': 'Dhawalpuri Public Library & Study Room', 'value': 'Received 120 new competitive exam reference books (MPSC/UPSC/Police Bharti). Free study room open daily from 6 AM to 10 PM.'},
         ];
 
       case 'important_places':
         return [
-          {'title': 'Zilla Parishad Primary School', 'value': 'Location: East Block | Contact: 023-456789'},
-          {'title': 'Primary Health Center (PHC)', 'value': 'Location: Main Road | 24/7 Emergency Ward'},
-          {'title': 'Weekly Vegetable Market', 'value': 'Location: Gram Panchayat Ground | Every Sunday 7 AM - 6 PM'},
-          {'title': 'Gram Panchayat Office', 'value': 'Location: Village Center | Mon-Fri 10 AM - 5 PM'},
+          {'title': 'Shri Durgadevi Temple', 'value': 'Location: Village Center, Dhawalpuri | Open: 5:30 AM - 9:00 PM | Contact: +91 2488 245100'},
+          {'title': 'Gram Panchayat Bhavan & Suvidha Kendra', 'value': 'Location: Panchayat Chowk, Dhawalpuri | Hours: 10:00 AM - 5:30 PM (Mon-Fri) | Contact: 02488-245105'},
+          {'title': 'Primary Health Sub-Centre (PHC)', 'value': 'Location: Main Road, Opposite GP Office | 24/7 Emergency & Maternity | Contact: 02488-245120'},
+          {'title': 'Zilla Parishad Primary & High School', 'value': 'Location: Near Maruti Chowk, Dhawalpuri | Hours: 9:30 AM - 4:30 PM | Contact: 02488-245112'},
+          {'title': 'Dhawalpuri Sahakari Dudh Sanstha', 'value': 'Location: Agri Extension Road | Collection: 6:00 AM - 8:30 AM & 6:00 PM - 8:30 PM | Contact: 02488-245130'},
+          {'title': 'Kalu Dam Reservoir & Catchment', 'value': 'Location: Near Dhawalpuri Hills | Scenic Natural Viewpoint & Canal Gate | Water Resources Dept'},
         ];
 
       case 'emergency_contacts':
         return [
-          {'title': 'Primary Health Center Ambulance', 'value': '+91 98765 43210'},
-          {'title': 'Local Police Outpost', 'value': '+91 91234 56789'},
-          {'title': 'Fire Station District HQ', 'value': '+91 92345 67890'},
-          {'title': 'Electricity Board Office', 'value': '0231-234567'},
-          {'title': 'Village Panchayat Sarpanch', 'value': '+91 99999 88888'},
+          {'title': 'National Emergency Helpline (Police / Fire / Medical)', 'value': '112 (Toll-Free, 24x7 Emergency Response)'},
+          {'title': 'Government Ambulance Service (MEMS Ambulance)', 'value': '108 / 102 (Toll-Free 24x7 Medical Response)'},
+          {'title': 'Parner Police Station (ग्रामीण पोलीस ठाणे)', 'value': '02488-221333 / 112'},
+          {'title': 'Dhawalpuri Primary Health Centre (PHC)', 'value': '02488-245120 (OPD, Emergency & Maternity)'},
+          {'title': 'MSEDCL Electricity Complaints (महावितरण)', 'value': '1912 / 1800-212-3435 (Toll-Free 24x7)'},
+          {'title': 'Fire & Emergency Services Ahilyanagar', 'value': '101 / 0241-2470101'},
+          {'title': 'District Disaster Management Control Room', 'value': '1077 / 0241-2323844'},
+          {'title': 'Women & Child Helpline', 'value': '1091 (Women Helpline) / 1098 (Childline)'},
+          {'title': 'Kisan Call Centre (Farmer Advisory)', 'value': '1800-180-1551 (6:00 AM - 10:00 PM)'},
+          {'title': 'Gram Panchayat Office Emergency Desk', 'value': '02488-245105 (Office hours: 10:00 AM - 5:30 PM)'},
         ];
 
       case 'govt_services':
         return [
-          {'title': 'Income Certificate Form', 'value': 'Apply online or submit Form 1-A at Panchayat Office. Fee: ₹50.'},
-          {'title': 'PM Kisan Samman Nidhi', 'value': 'Verification drive active. Link Aadhar card at Common Service Center (CSC).'},
-          {'title': 'Ration Card Upgradation', 'value': 'Apply before Sep 15 to link family members. Bring proof of residence.'},
+          {'title': 'Digital 7/12 & 8A Land Records (महाभूमि)', 'value': 'Download digitally signed 7/12, 8A, and Ferfar land title extracts online via Mahabhumi portal or collect from Village CSC.'},
+          {'title': 'PM Kisan Samman Nidhi & Namo Shetkari Yojana', 'value': 'Verify e-KYC and Aadhaar bank-seeding status at Village Panchayat CSC desk. Annual combined benefit: ₹12,000.'},
+          {'title': 'Income & Caste Certificates (आपले सरकार)', 'value': 'Apply for Tahsildar-attested income and caste certificates with guaranteed 7-day delivery under Right to Services Act.'},
+          {'title': 'Mahadbt Agricultural Schemes & Subsidies', 'value': 'Apply for up to 80% subsidy on drip irrigation, solar agricultural water pumps (PM-KUSUM), and farm implements under SMAM.'},
+          {'title': 'Ayushman Bharat - PMJAY / MJPJAY Health Cover', 'value': 'Cashless hospitalization cover up to ₹5 Lakhs per family per year for secondary and tertiary healthcare in empanelled hospitals.'},
         ];
 
       case 'events_festivals':
         return [
-          {'title': 'Ganesh Chaturthi Utsav', 'value': 'Date: Sep 7 to Sep 17. Mega cultural drama on Sep 10 at 7:00 PM.'},
-          {'title': 'Farmers Training Workshop', 'value': 'Date: Sep 12. Learn soil test techniques. Led by Krishi Vigyan Kendra.'},
-          {'title': 'Independence Day Assembly', 'value': 'Flag hoisting at ZP School ground on Aug 15 at 7:30 AM.'},
+          {'title': 'Annual Shri Durgadevi Jatra & Palakhi Utsav', 'value': 'Annual village festival featuring traditional Palakhi procession, wrestling tournament (कुस्त्यांची भव्य दंगल), and bhajan sandhya. Date: Dec 12-14, 2026.'},
+          {'title': 'Taluka Krishi Melawa & Soil Health Workshop', 'value': 'Live demonstration of drip automation and bio-fertilizer usage led by KVK Dahigaon agronomy experts. Date: Dec 18, 2026 at 11:00 AM.'},
+          {'title': 'Mega Blood Donation & Free Health Screening Camp', 'value': 'Organized by Dhawalpuri Youth Forum in collaboration with Ahilyanagar Civil Hospital. Date: Dec 20, 2026 at Samaj Mandir.'},
+          {'title': 'Sant Gadge Baba Swachhata Shramdaan', 'value': 'Community cleanliness drive along temple precinct, school campus, and drainage lanes. First Sunday of every month at 7:00 AM.'},
         ];
 
       case 'agri_info':
         return [
-          {'title': 'Mandi Price Rates', 'value': 'Official rates via MSAMB & Agmarknet for Parner & Ahilyanagar mandis.'},
-          {'title': 'Weather Advisory', 'value': 'IMD Agromet bulletins and forecast for Parner taluka.'},
-          {'title': 'Crop Guidance', 'value': 'Regional cultivation guidance for Onion, Bajra, Soybean, and Wheat.'},
+          {'title': 'Parner Mandi Daily Market Rates (बाजारभाव)', 'value': 'Average Onion: ₹2,150 - ₹2,750/Qtl | Hybrid Bajra: ₹2,280 - ₹2,450/Qtl | Soybean: ₹4,300 - ₹4,650/Qtl (Updated daily via MSAMB).'},
+          {'title': 'IMD Weather Advisory for Parner Taluka', 'value': 'Clear skies with mild morning fog. Min Temp: 14°C, Max Temp: 29°C. Favorable conditions for Rabi wheat, gram, and winter vegetable growth.'},
+          {'title': 'Crop Advisory: Rabi Onion & Gram Management', 'value': 'Inspect nursery beds for thrips infestation. Spray recommended neem oil or bio-pesticide as per MPKV Rahuri agronomy guidelines.'},
+          {'title': 'Soil & Water Testing Facilities', 'value': 'Submit soil and irrigation water samples at Dhawalpuri Agriculture Sub-centre for NPK, pH, and electrical conductivity analysis.'},
         ];
 
       case 'help_feedback':
         return [
-          {'title': 'Submit Feedback', 'value': 'Propose local suggestions or community activities for Dhawalpuri.'},
-          {'title': 'Panchayat Desk', 'value': 'Contact the Gram Panchayat office during standard office hours.'},
+          {'title': 'Gram Panchayat Citizen Grievance Desk', 'value': 'Submit grievances regarding street lights, drinking water pipeline leaks, or road repairs. Action within 48 hours.'},
+          {'title': 'Panchayat Samiti Parner Helpdesk', 'value': 'Administrative feedback and guidance line: 02488-221320 (Office hours: 10:00 AM - 5:30 PM).'},
+          {'title': 'Community Suggestion Portal', 'value': 'Propose new community sports events, village library additions, or tree plantation sites directly via GramConnect.'},
         ];
 
       case 'more_info':
         return [
-          {'title': 'About GramConnect', 'value': 'GramConnect is a digital identity and services ecosystem platform designed specifically for village administration and residents.'},
-          {'title': 'Software Version', 'value': 'v1.0.0 (Material 3 Ready)'},
-          {'title': 'Support Email', 'value': 'support@gramconnect.org'},
+          {'title': 'About GramConnect Dhawalpuri', 'value': 'GramConnect is an open digital governance and community services portal built for the residents, farmers, and youth of Dhawalpuri village.'},
+          {'title': 'Administrative Jurisdiction', 'value': 'Village: Dhawalpuri | Taluka: Parner | District: Ahilyanagar (Ahmednagar) | State: Maharashtra | PIN: 414304'},
+          {'title': 'Digital Public Infrastructure', 'value': 'Aligned with Digital India, Aaple Sarkar, and National e-Governance Plan (NeGP) for grassroots citizen empowerment.'},
+          {'title': 'Software Version & Technology', 'value': 'GramConnect v1.0.0 (Production Release) | Optimized for Android, iOS & Windows Desktop'},
         ];
 
       default:
         return [
-          {'title': 'Default Title', 'value': 'Default mock description value.'}
+          {'title': 'Default Information', 'value': 'Information available soon.'}
         ];
     }
   }

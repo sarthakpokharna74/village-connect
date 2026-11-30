@@ -37,7 +37,7 @@ class _OtpGatewaySettingsDialogState extends State<OtpGatewaySettingsDialog> {
     final key = await OtpService().getApiKey();
     if (mounted) {
       setState(() {
-        _selectedProvider = provider;
+        _selectedProvider = (provider == OtpProvider.demo) ? OtpProvider.fast2sms : provider;
         if (key != null) _keyController.text = key;
         _isLoading = false;
       });

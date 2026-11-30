@@ -17,10 +17,11 @@ class ForgotPasswordScreen extends StatefulWidget {
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   final _phoneController = TextEditingController();
-  final _otpController = TextEditingController(text: '1234');
+  final _otpController = TextEditingController();
   final _newPinController = TextEditingController();
   bool _otpSent = false;
   bool _isLoading = false;
+  bool _obscurePin = true;
 
   @override
   void dispose() {
@@ -42,11 +43,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       setState(() {
         _isLoading = false;
         _otpSent = true;
-        if (otpRes.otpCode != null) {
-          _otpController.text = otpRes.otpCode!;
-        } else {
-          _otpController.clear();
-        }
+        _otpController.clear();
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -222,7 +219,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       maxLength: 4,
                       decoration: const InputDecoration(
                         labelText: 'Enter 4-Digit OTP',
-                        hintText: 'Demo OTP: 1234',
+                        hintText: '• • • •',
                         prefixIcon: Icon(Icons.sms_rounded),
                         border: OutlineInputBorder(),
                         counterText: '',
@@ -237,13 +234,22 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     const SizedBox(height: AppSizes.space16),
                     TextFormField(
                       controller: _newPinController,
-                      obscureText: true,
+                      obscureText: _obscurePin,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'New 4-Digit PIN',
                         hintText: 'Enter your new PIN',
-                        prefixIcon: Icon(Icons.pin_rounded),
-                        border: OutlineInputBorder(),
+                        prefixIcon: const Icon(Icons.pin_rounded),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscurePin ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                          ),
+                          tooltip: _obscurePin
+                              ? context.translate('show_pin')
+                              : context.translate('hide_pin'),
+                          onPressed: () => setState(() => _obscurePin = !_obscurePin),
+                        ),
+                        border: const OutlineInputBorder(),
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
